@@ -112,6 +112,7 @@ toggleButtons.forEach((button) => {
 
 if (carouselTrack && carouselPrev && carouselNext) {
   const originalCards = Array.from(carouselTrack.querySelectorAll(".carousel-card"));
+  const carouselTransition = "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)";
   let currentIndex = 0;
   let autoRotateId = null;
   let visibleCards = 2;
@@ -149,7 +150,6 @@ if (carouselTrack && carouselPrev && carouselNext) {
   const buildLoopedTrack = () => {
     visibleCards = getVisibleCards();
     carouselTrack.innerHTML = "";
-    carouselTrack.style.willChange = "transform";
 
     const headClones = originalCards.slice(-visibleCards).map((card) => card.cloneNode(true));
     const tailClones = originalCards.slice(0, visibleCards).map((card) => card.cloneNode(true));
@@ -163,7 +163,7 @@ if (carouselTrack && carouselPrev && carouselNext) {
     carouselTrack.style.transition = "none";
     updateCarouselPosition();
     carouselTrack.offsetHeight;
-    carouselTrack.style.transition = "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)";
+    carouselTrack.style.transition = carouselTransition;
   };
 
   const moveToSlide = (direction) => {
@@ -184,7 +184,7 @@ if (carouselTrack && carouselPrev && carouselNext) {
       currentIndex = visibleCards;
       updateCarouselPosition();
       carouselTrack.offsetHeight;
-      carouselTrack.style.transition = "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)";
+      carouselTrack.style.transition = carouselTransition;
     }
 
     if (currentIndex < visibleCards) {
@@ -192,7 +192,7 @@ if (carouselTrack && carouselPrev && carouselNext) {
       currentIndex = totalOriginalCards + visibleCards - 1;
       updateCarouselPosition();
       carouselTrack.offsetHeight;
-      carouselTrack.style.transition = "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)";
+      carouselTrack.style.transition = carouselTransition;
     }
 
     isTransitioning = false;
